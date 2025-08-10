@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Virtual Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts for style -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Roboto:wght@400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', Arial, sans-serif;
+            background: #e0eafc;
+            min-height: 100vh;
+        }
+        .header {
+            background: #22a6b3;
+            color: #fff;
+            padding: 18px 0 0 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .header-title {
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 1.45rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .search-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 8px auto 12px auto;
+            max-width: 400px;
+            background: #fff;
+            border-radius: 7px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(34,166,179,0.1);
+        }
+        .search-bar input {
+            border: none;
+            padding: 8px 10px;
+            flex: 1;
+            font-size: 1rem;
+            outline: none;
+        }
+        .search-bar button {
+            background: #0984e3;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            font-size: 1rem;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: background 0.2s;
+        }
+        .search-bar button:hover { background: #34495e; }
+
+        /* --- CHANGES BELOW FOR BANNER IMAGE FULL DISPLAY --- */
+        .banner {
+            width: 100%;
+            overflow: visible;      /* Show full image, not just a cropped part */
+            text-align: center;
+        }
+        .banner img {
+            width: 100%;
+            height: auto;           /* Let image take its natural height */
+            object-fit: contain;    /* Show the full image */
+            border-radius: 0 0 15px 15px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .main {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 28px 20px;
+            text-align: center;
+        }
+        .welcome-section {
+            background: #f5f6fa;
+            padding: 22px 12px 16px 12px;
+            border-radius: 11px;
+            margin-top: -60px;
+            box-shadow: 0 8px 32px rgba(44, 62, 80, 0.042);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+        }
+        .welcome-section h1 {
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 2.1rem;
+            margin-bottom: 9px;
+            color: #130f40;
+        }
+        .welcome-section p {
+            font-size: 1.07rem;
+            color: #535c68;
+            margin-bottom: 7px;
+        }
+        .calculator {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 7px 20px rgba(30,130,230,0.08);
+            display: inline-block;
+            padding: 24px 28px 30px 28px;
+            margin: 24px 0 38px 0;
+        }
+        .calc-display {
+            width: 100%;
+            height: 52px;
+            background: #dff9fb;
+            border: none;
+            text-align: right;
+            color: #222f3e;
+            font-size: 1.6rem;
+            border-radius: 9px;
+            padding: 7px 16px;
+            margin-bottom: 18px;
+            outline: none;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+        }
+        .calc-btn {
+            background: linear-gradient(135deg, #22a6b3 70%, #74b9ff 100%);
+            color: #fff;
+            border: none;
+            font-size: 1.28rem;
+            border-radius: 9px;
+            padding: 15px 0;
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.21s, transform 0.13s;
+            box-shadow: 0 2px 8px rgba(34,166,179,0.11);
+        }
+        .calc-btn:hover {
+            background: linear-gradient(135deg, #0984e3, #22a6b3);
+            transform: scale(1.07);
+        }
+        .calc-btn.equal {
+            background: linear-gradient(135deg, #00b894 70%, #636e72 100%);
+        }
+        .calc-btn.clear {
+            background: linear-gradient(135deg, #ff7675 55%, #e17055 100%);
+        }
+        .calc-btn.operator {
+            background: linear-gradient(135deg, #fdcb6e 40%, #f5f6fa 100%);
+            color: #635c21;
+        }
+        .feature-gallery-title {
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 1.24rem;
+            margin: 8px 0 18px 0;
+            color: #182C61;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .gallery-grid {
+            margin-top: 6px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+            gap: 16px;
+        }
+        .feature-card {
+            background: #f1f2f6;
+            border-radius: 10px;
+            box-shadow: 0 1px 8px rgba(100,120,160,0.09);
+            padding: 12px 10px 16px 10px;
+            text-align: center;
+            transition: box-shadow 0.12s, transform 0.11s;
+        }
+        .feature-card:hover {
+            box-shadow: 0 6px 18px rgba(30,130,230,0.11);
+            transform: translateY(-2px) scale(1.045);
+        }
+        .feature-card img {
+            width: 100%;
+            max-width: 110px;
+            max-height: 70px;
+            margin-bottom: 9px;
+            border-radius: 7px;
+            object-fit: cover;
+        }
+        .feature-card .desc {
+            font-size: 1rem;
+            color: #353b48;
+            margin-top: 4px;
+        }
+        .footer {
+            background: #22a6b3;
+            color: #fff;
+            text-align: center;
+            padding: 18px 0 7px 0;
+            font-size: 1rem;
+            border-radius: 0 0 15px 15px;
+            margin: 50px auto 0 auto;
+        }
+        @media (max-width:600px) {
+            .main { padding: 16px 3vw; }
+            .welcome-section { padding: 12px 4vw 10px 4vw; }
+            .calculator { padding: 10px 5vw 20px 5vw;}
+        }
+    </style>
+</head>
+<body>
+    <!-- Header and search bar -->
+    <div class="header">
+        <div class="header-title">Virtual Calculator
+        </div>
+        <form class="search-bar" onsubmit="event.preventDefault();">
+            <input type="text" placeholder="Search (demo)">
+            <button type="submit">&#128269;</button>
+        </form>
+    </div>
+    <!-- Banner image -->
+    <div class="banner">
+        <img src="c:\Users\adila\Pictures\calculator_imagee.jpeg" 
+             alt="Banner, smart tech">
+    </div>
+    <!-- Main content -->
+    <div class="main">
+        <!-- Welcome/intro section -->
+        <section class="welcome-section">
+            <h1>Welcome to the Virtual Calculator!</h1>
+            <p>Discover the intuitive, modern Virtual calculator created with HTML, CSS, and JavaScript as part of our Web Technology . Enter numbers, use operators, and get results instantly. The layout, and interactivity are designed to give you an engaging user experience and demonstrate advanced web styling techniques.</p>
+        </section>
+        <!-- Calculator component -->
+        <div class="calculator">
+            <input type="text" id="display" class="calc-display" disabled>
+            <div class="calc-buttons">
+                <button class="calc-btn clear" onclick="clearDisplay()">C</button>
+                <button class="calc-btn operator" onclick="appendChar('/')">÷</button>
+                <button class="calc-btn operator" onclick="appendChar('*')">×</button>
+                <button class="calc-btn operator" onclick="appendChar('-')">−</button>
+                <button class="calc-btn" onclick="appendChar('7')">7</button>
+                <button class="calc-btn" onclick="appendChar('8')">8</button>
+                <button class="calc-btn" onclick="appendChar('9')">9</button>
+                <button class="calc-btn operator" onclick="appendChar('+')">+</button>
+                <button class="calc-btn" onclick="appendChar('4')">4</button>
+                <button class="calc-btn" onclick="appendChar('5')">5</button>
+                <button class="calc-btn" onclick="appendChar('6')">6</button>
+                <button class="calc-btn equal" style="grid-row: span 2;" onclick="calculate()" rowspan="2">=</button>
+                <button class="calc-btn" onclick="appendChar('1')">1</button>
+                <button class="calc-btn" onclick="appendChar('2')">2</button>
+                <button class="calc-btn" onclick="appendChar('3')">3</button>
+                <button class="calc-btn" onclick="appendChar('0')" style="grid-column: span 2;">0</button>
+                <button class="calc-btn" onclick="appendChar('.')">.</button>
+            </div>
+        </div>
+        <!-- “Gallery grid” showcasing features -->
+        <div class="feature-gallery-title">Calculator Features</div>
+        <div class="gallery-grid">
+            <div class="feature-card">
+                <img src="C:\Users\adila\Desktop\web\image\history_log.jpeg" alt="History Log">
+                <div class="desc">History Log</div>
+            </div>
+            <div class="feature-card">
+                <img src="C:\Users\adila\Desktop\web\image\Error_handling.jpeg" alt="Error handling">
+                <div class="desc">Error handling</div>
+            </div>
+            <div class="feature-card">
+                <img src="https://cdn-icons-png.flaticon.com/128/2738/2738346.png" alt="Fast Calculation">
+                <div class="desc">Instant Calculation</div>
+            </div>
+            <div class="feature-card">
+                <img src="C:\Users\adila\Desktop\web\image\Memory_Functions.jpeg" alt="Memory Functions">
+                <div class="desc">Memory Functions</div>
+            </div>
+            <div class="feature-card">
+                <img src="C:\Users\adila\Desktop\web\image\fraction.jpeg" alt="Fraction Support">
+                <div class="desc">Fraction Support</div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    <div class="footer">
+        &copy; 2025 Virtual Calculator | Contact: devagiriurmila@karunya.edu.in
+    </div>
+    <!-- JavaScript for calculator -->
+    <script>
+        let display = document.getElementById('display');
+        let input = '';
+
+        function appendChar(char) {
+            if (input.length > 21) return;
+            if (char === '.' && /\.\d*$/.test(input)) return;
+            input += char;
+            display.value = input;
+        }
+        function clearDisplay() {
+            input = '';
+            display.value = '';
+        }
+        function calculate() {
+            try {
+                let result = eval(input.replace(/[^-()\d/*+.]/g, ''));
+                if (result === undefined || isNaN(result)) result = '';
+                display.value = result;
+                input = result.toString();
+            } catch {
+                display.value = 'Error';
+                input = '';
+            }
+        }
+    </script>
+</body>
+</html>
